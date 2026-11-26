@@ -47,7 +47,6 @@
     };
     prowlarr = {
       enable = true;
-      package = pkgs.prowlarr-bin;
       openFirewall = false;
       settings.server.bindaddress = "127.0.0.1";
     };
