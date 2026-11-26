@@ -6,7 +6,7 @@
   ...
 }:
 let
-  orcaSlicer = pkgs.inputs.nixpkgs-orca-slicer.orca-slicer;
+  orcaSlicer = pkgs.orca-slicer-bin;
   desktopFile = "com.orcaslicer.OrcaSlicer.desktop";
 in
 {
@@ -15,7 +15,7 @@ in
       {
         source = pkgs.runCommand desktopFile { } ''
           substitute ${orcaSlicer}/share/applications/${desktopFile} "$out" \
-            --replace-fail 'Exec=orca-slicer' 'Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 orca-slicer'
+            --replace-fail 'Exec=${lib.getExe orcaSlicer}' 'Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 ${lib.getExe orcaSlicer}'
         '';
       };
 
