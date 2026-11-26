@@ -25,7 +25,10 @@ in
   # Scanner Setup
   hardware.sane = {
     enable = true;
-    extraBackends = with pkgs; [ sane-airscan ] ++ printers;
+    extraBackends = with pkgs; [
+      sane-airscan
+      hplipWithPlugin
+    ];
   };
 
   # Install installation
