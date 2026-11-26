@@ -4,6 +4,7 @@
   fetchurl,
   glib-networking,
   makeWrapper,
+  withNvidiaGLWorkaround ? false,
 }:
 let
   pname = "orca-slicer-bin";
@@ -42,11 +43,24 @@ appimageTools.wrapType2 {
     install -Dm444 ${contents}/OrcaSlicer.png \
       $out/share/icons/hicolor/256x256/apps/OrcaSlicer.png
 
-    # Point WebKit at the NixOS CA bundle and GIO TLS backend.
+    # AppRun's automatic Zink setup assumes an FHS path for Mesa's EGL manifest.
+    # Use the host driver path when enabling the nixpkgs NVIDIA workaround.
     source ${makeWrapper}/nix-support/setup-hook
-    wrapProgram $out/bin/${pname} \
-      --set-default SSL_CERT_FILE /etc/ssl/certs/ca-bundle.crt \
+    wrapperArgs=(
+      --set-default ZINK_DISABLE_OVERRIDE 1
+      --set-default __EGL_EXTERNAL_PLATFORM_CONFIG_DIRS /run/opengl-driver/share/egl/egl_external_platform.d
+      --set-default SSL_CERT_FILE /etc/ssl/certs/ca-bundle.crt
       --prefix GIO_EXTRA_MODULES : ${glib-networking}/lib/gio/modules
+      ${lib.optionalString withNvidiaGLWorkaround ''
+        --set __GLX_VENDOR_LIBRARY_NAME mesa
+        --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
+        --set MESA_LOADER_DRIVER_OVERRIDE zink
+        --set GALLIUM_DRIVER zink
+        --set WEBKIT_DISABLE_DMABUF_RENDERER 1
+        --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+      ''}
+    )
+    wrapProgram "$out/bin/${pname}" "''${wrapperArgs[@]}"
   '';
 
   meta = {

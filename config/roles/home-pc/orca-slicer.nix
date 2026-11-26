@@ -6,19 +6,12 @@
   ...
 }:
 let
-  orcaSlicer = pkgs.orca-slicer-bin;
+  orcaSlicer = pkgs.orca-slicer-bin.override {
+    withNvidiaGLWorkaround = lib.elem "nvidia" config.services.xserver.videoDrivers;
+  };
   desktopFile = "com.orcaslicer.OrcaSlicer.desktop";
 in
 {
-  hm.xdg.dataFile."applications/${desktopFile}" =
-    lib.mkIf (lib.elem "nvidia" config.services.xserver.videoDrivers)
-      {
-        source = pkgs.runCommand desktopFile { } ''
-          substitute ${orcaSlicer}/share/applications/${desktopFile} "$out" \
-            --replace-fail 'Exec=${lib.getExe orcaSlicer}' 'Exec=env WEBKIT_DISABLE_DMABUF_RENDERER=1 ${lib.getExe orcaSlicer}'
-        '';
-      };
-
   hm.xdg.mimeApps =
     let
       profiles = {
