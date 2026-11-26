@@ -43,8 +43,6 @@ let
   repoNames = builtins.attrNames repos;
   resticUnitName = name: "restic-backups-${name}";
   resticEnvTemplate = name: "restic-b2-${name}-env";
-  restartUnits = map (name: "${resticUnitName name}.service") repoNames;
-
   # Shared SOPS file for all repos
   sopsFile = myLib.secrets.mkSecretFile {
     source = "restic.yaml";
@@ -52,7 +50,6 @@ let
       "hosts"
       config.networking.hostName
     ];
-    inherit restartUnits;
   };
 
   # Generate sops secrets dynamically
