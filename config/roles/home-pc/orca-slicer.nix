@@ -6,7 +6,7 @@
   ...
 }:
 let
-  orcaSlicer = pkgs.orca-slicer-bin.override {
+  orcaSlicer = pkgs.orca-slicer.override {
     withNvidiaGLWorkaround = lib.elem "nvidia" config.services.xserver.videoDrivers;
   };
   desktopFile = "com.orcaslicer.OrcaSlicer.desktop";
