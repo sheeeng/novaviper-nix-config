@@ -17,8 +17,7 @@
 
   inputs = {
     # Core dependencies
-    # TODO: Remove when https://github.com/NixOS/nixpkgs/pull/590854 and
-    # https://github.com/NixOS/nixpkgs/pull/586339 arrive to unstable
+    # TODO: Remove when https://github.com/NixOS/nixpkgs/pull/588520 arrive to unstable
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
     #nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";

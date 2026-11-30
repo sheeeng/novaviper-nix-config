@@ -81,7 +81,7 @@ in
       src = self.inputs.configarr;
       inherit (oldAttrs) version;
       pnpmDeps = oldAttrs.pnpmDeps.override {
-        hash = "sha256-TVRi6LOuDRNLe2RjVeFBscg10/Qt217uuGGXxTPvetQ=";
+        hash = "sha256-EQX+Lr3GAeTG6G5tW+dVXUREJo/Cbqcd757HA8ORW7k=";
       };
       passthru = (oldAttrs.passthru or { }) // {
         autoUpdate = true;
