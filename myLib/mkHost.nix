@@ -1,6 +1,6 @@
 {
   self,
-  lib,
+  mergeLibs,
   myLib,
   ...
 }@flake:
@@ -13,11 +13,25 @@ let
       system ? throw "system must be set for ${hostname}",
       stateVersion ? myLib.conds.defaultStateVersion,
       roles ? [ ],
+      nixpkgsInput ? "nixpkgs",
     }:
-    lib.nixosSystem {
+    let
+      nixpkgs = flake.inputs.${nixpkgsInput};
+      hostInputs = flake.inputs // {
+        inherit nixpkgs;
+      };
+      lib = mergeLibs hostInputs;
+      hostLib = import ./default.nix {
+        inherit self;
+        inputs = hostInputs;
+      };
+    in
+    nixpkgs.lib.nixosSystem {
       # Make sure we pass everything from the flake inputs and from the mkHost parameters
-      specialArgs = flake // {
+      specialArgs = builtins.removeAttrs flake [ "mergeLibs" ] // {
+        inputs = hostInputs;
         inherit
+          lib
           hostname
           username
           system
@@ -27,10 +41,10 @@ let
         # other hosts
         hostNames = builtins.attrNames hostsList;
         # Inject the host/user-bound myLib directly for module use!
-        myLib = myLib.boundWith { inherit hostname username; };
+        myLib = hostLib.boundWith { inherit hostname username; };
       };
       modules =
-        myLib.slimports {
+        hostLib.slimports {
           paths = lib.flatten [
             ../config/core
 

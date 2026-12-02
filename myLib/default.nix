@@ -4,13 +4,15 @@
   ...
 }:
 let
-  lib = inputs.nixpkgs.lib // inputs.home-manager.lib;
+  mergeLibs = inputs: inputs.nixpkgs.lib // inputs.home-manager.lib;
+  lib = mergeLibs inputs;
   myLib = (import ./default.nix) { inherit inputs self; }; # Pass around so functions in different files can call each other
   flakeNLibs = {
     inherit
       inputs
       self
       lib
+      mergeLibs
       myLib
       ;
   };

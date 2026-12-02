@@ -5,11 +5,13 @@ default:
 
 [doc('Update and refresh all flake.lock file')]
 update:
-    nix flake update --refresh |& nom
+    bash -o pipefail -c 'nix flake update --refresh |& nom'
+    bash extra/scripts/update-configarr-hash.sh
 
 [doc('Update flake.lock file and add changes to git')]
 update-upload:
-    nix flake update --commit-lock-file |& nom
+    bash -o pipefail -c 'nix flake update --commit-lock-file |& nom'
+    bash extra/scripts/update-configarr-hash.sh
 
 [doc('Show all current staged and unstaged changes made')]
 diff:

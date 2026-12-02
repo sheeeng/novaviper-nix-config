@@ -17,9 +17,8 @@
 
   inputs = {
     # Core dependencies
-    # TODO: Remove when https://github.com/NixOS/nixpkgs/pull/588520 arrive to unstable
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable-small";
-    #nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
     # nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
     hardware.url = "github:nixos/nixos-hardware";
@@ -44,7 +43,7 @@
     # Extras
     configarr = {
       url = "github:raydak-labs/configarr";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-small";
     };
     plasma-manager = {
       url = "github:pjones/plasma-manager";
@@ -121,12 +120,14 @@
         knoxpc = {
           username = "novaviper";
           system = "x86_64-linux";
+          nixpkgsInput = "nixpkgs-small";
         };
 
         # VPS
         terminus = {
           username = "novaviper";
           system = "aarch64-linux";
+          nixpkgsInput = "nixpkgs-small";
         };
 
         # Live-image installer

@@ -1,6 +1,5 @@
 {
   config,
-  myLib,
   lib,
   pkgs,
   ...
