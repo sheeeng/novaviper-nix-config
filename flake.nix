@@ -19,7 +19,7 @@
     # Core dependencies
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-small.url = "github:nixos/nixpkgs/nixos-unstable-small";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     # nixpkgs-patcher.url = "github:gepbird/nixpkgs-patcher";
     hardware.url = "github:nixos/nixos-hardware";
     home-manager = {

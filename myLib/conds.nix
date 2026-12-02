@@ -1,7 +1,7 @@
 _:
 let
   exports = {
-    defaultStateVersion = "26.11";
+    defaultStateVersion = "27.05";
   };
 in
 exports
